@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lì xì online</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#c31432,#240b36);
+  color:white;
+  margin:0;
+  padding:20px;
+  text-align:center;
+}
+.container{
+  max-width:800px;
+  margin:auto;
+}
+input,button{
+  padding:10px;
+  margin:5px;
+  border-radius:8px;
+  border:none;
+  width:90%;
+  max-width:400px;
+}
+button{
+  background:#ffd700;
+  font-weight:bold;
+  cursor:pointer;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+.envelope{
+  background:#e53935;
+  padding:30px 10px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:18px;
+  font-weight:bold;
+  transition:0.3s;
+}
+.envelope:hover{background:#ff6f60;}
+.result{
+  background:white;
+  color:black;
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+  display:none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎁 LÌ XÌ MAY MẮN 🎁</h1>
+
+<div id="formArea">
+  <input id="name" placeholder="Họ và tên" required><br>
+  <input id="age" type="number" placeholder="Tuổi" required><br>
+  <input id="dob" type="date" required><br>
+  <button onclick="startGame()">Nhận lì xì</button>
+</div>
+
+<div id="gameArea" style="display:none">
+  <h2>Chọn một bao lì xì may mắn</h2>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+const prizes = [
+  {money:"20.000đ", msg:"Chúc bạn năm mới may mắn!"},
+  {money:"50.000đ", msg:"Tài lộc đầy nhà!"},
+  {money:"100.000đ", msg:"Năm mới phát tài!"},
+  {money:"10.000đ", msg:"Niềm vui nhỏ đầu năm!"},
+  {money:"200.000đ", msg:"Siêu may mắn hôm nay!"},
+  {money:"30.000đ", msg:"Mọi điều thuận lợi!"},
+  {money:"70.000đ", msg:"Học tập & công việc hanh thông!"},
+  {money:"150.000đ", msg:"Tiền vào như nước!"},
+  {money:"5.000đ", msg:"May mắn khởi đầu!"}
+];
+
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+let shuffledPrizes = [];
+
+function startGame(){
+  const name = document.getElementById("name").value.trim();
+  const age = document.getElementById("age").value.trim();
+  const dob = document.getElementById("dob").value;
+
+  if(!name || !age || !dob){
+    alert("Vui lòng điền đầy đủ thông tin!");
+    return;
+  }
+
+  document.getElementById("formArea").style.display="none";
+  document.getElementById("gameArea").style.display="block";
+
+  shuffledPrizes = shuffle([...prizes]);
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML="";
+
+  for(let i=0;i<9;i++){
+    const div = document.createElement("div");
+    div.className="envelope";
+    div.innerText="🧧 Bao lì xì";
+    div.onclick = ()=>openEnvelope(i);
+    grid.appendChild(div);
+  }
+}
+
+function openEnvelope(index){
+  const prize = shuffledPrizes[index];
+
+  document.getElementById("result").innerHTML =
+    `<h2>🎉 Chúc mừng!</h2>
+     <p><b>Số tiền:</b> ${prize.money}</p>
+     <p>${prize.msg}</p>`;
+
+  document.getElementById("result").style.display="block";
+
+  document.querySelectorAll(".envelope").forEach(e=>{
+    e.onclick=null;
+    e.style.opacity=0.5;
+  });
+}
+</script>
+</body>
+</html>
